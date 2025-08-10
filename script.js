@@ -258,3 +258,18 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+// Burger menu toggle
+const burger = document.querySelector('.burger');
+const navMenu = document.querySelector('.nav-menu');
+if (burger && navMenu) {
+  burger.addEventListener('click', function() {
+    navMenu.classList.toggle('active');
+  });
+  // Close menu on link click (mobile)
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('active');
+    });
+  });
+}
